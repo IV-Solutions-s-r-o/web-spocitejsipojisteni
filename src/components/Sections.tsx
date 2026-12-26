@@ -226,7 +226,7 @@ export function Hero() {
         </p>
         <div className="hero__actions hero__intro" style={{ "--i": 4 } as CSSProperties}>
           <a className="btn btn--line" href="https://spocitejsipojisteni.cz/pojisteni">
-            Spočítat cenu pojištění
+            Zjistit cenu pojištění
             <Arrow />
           </a>
           <a className="btn btn--line btn--tint" href="#jak-to-funguje">Jak to funguje</a>
@@ -328,7 +328,7 @@ export function Explainer() {
             scrollToId("kalkulacka", "input");
           }}
         >
-          Spočítat pojištění
+          Zjistit cenu pojištění
           <Arrow />
         </a>
       </div>

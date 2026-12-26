@@ -36,6 +36,8 @@ export interface SiteConfig {
     advisors: string[];
     /** Finanční oblasti, ve kterých zde služby nabízíme (pro sdělení o vázaném zástupci). */
     financialAreas: string[];
+    /** Role SAB servis v povinném sdělení („investičního“ / „samostatného“ zprostředkovatele). */
+    intermediaryRole: string;
   };
   /** Zastoupený samostatný zprostředkovatel a správce osobních údajů (dle manuálu SAB servis). */
   principal: {
@@ -83,7 +85,8 @@ export const SITE: SiteConfig = {
     disputeResolution: null,
     // TODO: doplnit seznam poradců (manuál SAB servis, kap. 1 – „Spolupracující poradci“)
     advisors: [],
-    financialAreas: ["životní pojištění"],
+    financialAreas: ["pojištění dle zákona č. 170/2018 Sb."],
+    intermediaryRole: "samostatného zprostředkovatele",
   },
   // Údaje převzaty z manuálu SAB servis („Manuál pro poradce k webovým stránkám“, 2022)
   // a z https://imperialvision.cz/gdpr/ (1. 11. 2026)

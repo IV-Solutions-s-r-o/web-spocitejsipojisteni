@@ -40,8 +40,9 @@ export function TiedAgentStatement() {
   return (
     <>
       Finanční služby zde propagované a nabízené poskytujeme jako společnost {o.companyName}, IČO: {o.ico}, se sídlem{" "}
-      {o.registeredOffice}, a to v roli vázaného
-      zástupce pro samostatného zprostředkovatele {p.name}, IČ: {p.ico}, se sídlem Jungmannova 748/30, 110 00 Praha 1,
+      {o.registeredOffice}, prostřednictvím našich finančních poradců uvedených na{" "}
+      <Ext href="https://imperialvision.cz/kontakt/">imperialvision.cz/kontakt</Ext>, a to v roli vázaného
+      zástupce pro {o.intermediaryRole} {p.name}, IČ: {p.ico}, se sídlem Jungmannova 748/30, 110 00 Praha 1,
       v následujících finančních oblastech: {o.financialAreas.join(", ").replace(/\.$/, "")}. Naše oprávnění je možné ověřit v Seznamu
       regulovaných a registrovaných subjektů finančního trhu České národní banky na{" "}
       <Ext href="http://www.cnb.cz/cnb/jerrs">www.cnb.cz/cnb/jerrs</Ext>, kde také najdete aktuální informace a
@@ -123,6 +124,23 @@ function PrivacyPage() {
           služby v plném rozsahu; bez jejich poskytnutí může dojít k omezení rozsahu služeb.
         </li>
       </ol>
+
+      <h2 className="legal__h">Jak s údaji pracuje {SITE.operator.companyName}</h2>
+      <p>
+        Jako vázaný zástupce správce přijímáme vaši poptávku a připravujeme konzultaci. Údaje z formulářů a dotazníků
+        (kontaktní údaje a vaše odpovědi) ukládáme v našem systému pro správu poptávek HighLevel, který provozuje
+        společnost LeadConnector LLC (HighLevel, Inc.), USA, jako náš zpracovatel. Prostřednictvím tohoto systému
+        poptávku předáváme konkrétnímu poradci a posíláme vám s ní související e-maily či SMS. Předání údajů do USA
+        probíhá na základě standardních smluvních doložek schválených Evropskou komisí. Údaje uchováváme po dobu
+        nezbytnou k vyřízení poptávky a poskytnutí služby, nejdéle 3 roky od posledního kontaktu, pokud zákon nevyžaduje
+        delší dobu.
+      </p>
+      <p>
+        Pokud udělíte souhlas s marketingovými cookies, používáme také nástroje společnosti Meta Platforms Ireland Ltd.
+        (Facebook a Instagram) k měření účinnosti našich reklam – včetně informace, že byla odeslána poptávka. Svá práva
+        (přístup, oprava, výmaz, námitka, odvolání souhlasu) můžete uplatnit také u nás na{" "}
+        <a href="mailto:info@imperialvision.cz">info@imperialvision.cz</a>.
+      </p>
 
       <h2 className="legal__h">Jaké údaje sbírá tento web</h2>
       <ul className="legal__list legal__list--disc">
