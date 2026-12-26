@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { Arrow, type CalculationSummary } from "./components/Calculator";
-import { SITE } from "./config/site";
 import { Explainer, Header, Hero, PartnerMarquee, Reviews } from "./components/Sections";
 import { FinalCta, Footer, LegalPage } from "./components/Closing";
 import { CookieConsent } from "./components/CookieConsent";
