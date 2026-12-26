@@ -80,7 +80,7 @@ export function CalcSection(_: { onSummaryChange: (s: CalculationSummary | null)
             při první konzultaci.
           </p>
         </div>
-        <div className="survey-cta" data-reveal style={{ display: "flex", justifyContent: "center" }}>
+        <div className="survey-cta" data-reveal style={{ display: "flex" }}>
           <a className="btn btn--primary" href="https://spocitejsipojisteni.cz/pojisteni">
             Vyplnit dotazník
             <Arrow />
