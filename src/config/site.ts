@@ -99,6 +99,6 @@ export const SITE: SiteConfig = {
   integrations: {
     leadEndpoint: null,
     googleReviewsUrl: null,
-    surveyUrl: null,
+    surveyUrl: "https://link.apisystem.tech/widget/survey/spfGTzzlLCfUCVEdx0LO",
   },
 };
