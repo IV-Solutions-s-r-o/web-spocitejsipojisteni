@@ -64,7 +64,7 @@ cb(" input:checked+label::after{background:"+R+" url(\"data:image/svg+xml,%3Csvg
 "@media (max-width:480px){"+cb(" label{font-size:16px!important;gap:12px!important;padding:12px 14px!important}")+"}"+
 /* výše závazků */
 ".iv-zp-hide{display:none!important}"+
-".iv-vy{border:1px solid #e3e3e3;border-radius:10px;padding:14px 16px 10px;background:#fff;text-align:left;margin-top:4px}.iv-vy__in{display:flex;align-items:baseline;gap:4px}.iv-vy__t{width:150px;text-align:right;font-size:24px!important;font-weight:800!important;color:"+R+"!important;border:0!important;border-bottom:2px dashed #e3c4c0!important;background:none!important;padding:0 2px!important;outline:none;box-shadow:none!important;height:auto!important}.iv-vy__in small{font-size:14px;font-weight:600;color:#1f2a24}.iv-vy__h{font-size:12.5px;color:#888;margin:8px 0 0;text-align:center}"+
+"label.field-label[for=\"1Xt9afOf3ovC2i7BpoXg\"]{display:none!important}.iv-vy .iv-p__t span{white-space:nowrap}.iv-vy{border:1px solid #e3e3e3;border-radius:10px;padding:14px 16px 10px;background:#fff;text-align:left;margin-top:4px}.iv-vy__in{display:flex;align-items:baseline;gap:4px}.iv-vy__t{width:150px;text-align:right;font-size:24px!important;font-weight:800!important;color:"+R+"!important;border:0!important;border-bottom:2px dashed #e3c4c0!important;background:none!important;padding:0 2px!important;outline:none;box-shadow:none!important;height:auto!important}.iv-vy__in small{font-size:14px;font-weight:600;color:#1f2a24}.iv-vy__h{font-size:12.5px;color:#888;margin:8px 0 0;text-align:center}"+
 
 /* věkové posuvníky */
 ".iv-p{border:1px solid #e3e3e3;border-radius:10px;padding:14px 16px 12px;margin:0 0 12px;background:#fff;text-align:left}"+
