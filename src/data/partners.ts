@@ -31,7 +31,6 @@ export const partners: Partner[] = [
   { name: "NN Životní pojišťovna", logo: "/assets/partners/zp/nn.webp", width: 88, height: 48 },
   { name: "UNIQA", logo: "/assets/partners/zp/uniqa.webp", width: 63, height: 48 },
   { name: "Komerční pojišťovna", logo: "/assets/partners/zp/kb.webp", width: 128, height: 36 },
-  { name: "Simplea", logo: "/assets/partners/zp/simplea.webp", width: 124, height: 37 },
   { name: "YOUPLUS Životní pojišťovna", logo: "/assets/partners/zp/youplus.webp", width: 125, height: 37 },
   { name: "MAXIMA pojišťovna", logo: "/assets/partners/zp/maxima.webp", width: 145, height: 32 },
 ];
