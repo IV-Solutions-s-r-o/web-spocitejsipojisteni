@@ -136,10 +136,12 @@ function PrivacyPage() {
         delší dobu.
       </p>
       <p>
-        Pokud udělíte souhlas s marketingovými cookies, používáme také nástroje společnosti Meta Platforms Ireland Ltd.
-        (Facebook a Instagram) k měření účinnosti našich reklam – včetně informace, že byla odeslána poptávka. Svá práva
-        (přístup, oprava, výmaz, námitka, odvolání souhlasu) můžete uplatnit také u nás na{" "}
-        <a href="mailto:info@imperialvision.cz">info@imperialvision.cz</a>.
+        Pro měření účinnosti našich reklam na Facebooku a Instagramu předáváme společnosti Meta Platforms Ireland Ltd.
+        informaci o odeslané poptávce, případně o sjednání služby (e-mail a telefon v zašifrované podobě), a to přímo
+        z našeho systému na základě našeho oprávněného zájmu. Proti tomu můžete kdykoli vznést námitku na{" "}
+        <a href="mailto:info@imperialvision.cz">info@imperialvision.cz</a> – vaše údaje pak Metě dále nepředáme. Meta
+        Pixel na webu se spouští jen s vaším souhlasem s marketingovými cookies. Svá další práva (přístup, oprava,
+        výmaz, odvolání souhlasu) můžete uplatnit také u nás na stejné adrese.
       </p>
 
       <h2 className="legal__h">Jaké údaje sbírá tento web</h2>
