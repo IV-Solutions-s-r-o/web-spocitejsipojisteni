@@ -34,7 +34,7 @@ export function App() {
   useEffect(() => initMotion(), []);
 
   useEffect(() => {
-    document.title = legal ? `${legalTitle(legal)} | Imperial Vision` : "Spočítej si pojištění | Imperial Vision";
+    document.title = legal ? `${legalTitle(legal)} | Imperial Vision` : "Spočítej si pojištění – životní pojištění | Imperial Vision";
     if (legal) document.getElementById("main")?.focus();
   }, [legal]);
 
