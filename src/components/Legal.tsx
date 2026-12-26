@@ -155,7 +155,7 @@ function PrivacyPage() {
         <li>
           <strong>Dotazník k životnímu pojištění:</strong> odpovědi na otázky v dotazníku (pro koho pojištění hledáte,
           věk pojišťovaných osob, zaměstnání, požadovaný rozsah ochrany, finanční závazky, závislé osoby, stávající
-          pojištění) a kontaktní údaje. Na zdravotní stav se dotazník neptá. Údaje slouží k přípravě nabídky
+          pojištění) a kontaktní údaje. Na zdravotní stav se dotazník neptá – otázky k jeho posouzení probíráme až při konzultaci. Údaje slouží k přípravě nabídky
           a ke kontaktování.
         </li>
         <li>

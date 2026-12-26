@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import type { CalculationSummary } from "./components/Calculator";
+import { Arrow, type CalculationSummary } from "./components/Calculator";
 import { SITE } from "./config/site";
 import { Explainer, Header, Hero, PartnerMarquee, Reviews } from "./components/Sections";
 import { FinalCta, Footer, LegalPage } from "./components/Closing";
@@ -71,32 +71,21 @@ export function legalTitle(slug: string) {
 
 /** Sekce s dotazníkem (GHL) – sdílená webem i verzí pro GoHighLevel. Id „kalkulacka“ zůstává kvůli kotvám. */
 export function CalcSection(_: { onSummaryChange: (s: CalculationSummary | null) => void }) {
-  const url = SITE.integrations.surveyUrl;
-  useEffect(() => {
-    if (!url || document.querySelector('script[data-iv-form-embed]')) return;
-    const s = document.createElement("script");
-    s.src = "https://link.apisystem.tech/js/form_embed.js";
-    s.async = true;
-    s.dataset.ivFormEmbed = "1";
-    document.body.appendChild(s);
-  }, [url]);
-  const id = url ? url.split("/").pop() : undefined;
   return (
     <section id="kalkulacka" className="calc-section survey-section" aria-labelledby="calc-title" tabIndex={-1}>
       <div className="iv-container">
         <div className="section-head" data-reveal>
           <h2 id="calc-title" className="h2">Najděte si životní pojištění <span className="accent">na míru.</span></h2>
           <p className="section-head__lead">
-            Odpovězte na pár otázek – zabere to zhruba dvě minuty. Na zdravotní stav se v dotazníku neptáme,
-            ten se řeší až při sjednání.
+            Odpovězte na pár otázek. Zabere to zhruba dvě minuty. Otázky k posouzení zdravotního stavu pak probereme
+            při první konzultaci.
           </p>
         </div>
-        <div className="survey-embed" data-reveal>
-          {url ? (
-            <iframe src={url} id={id} title="Dotazník – životní pojištění" scrolling="no" style={{ border: "none", width: "100%", minHeight: 560, overflow: "hidden" }} />
-          ) : (
-            <p className="placeholder-note" role="note">Dotazník bude doplněn.</p>
-          )}
+        <div className="survey-cta" data-reveal style={{ display: "flex", justifyContent: "center" }}>
+          <a className="btn btn--primary" href="https://spocitejsipojisteni.cz/pojisteni">
+            Vyplnit dotazník
+            <Arrow />
+          </a>
         </div>
       </div>
     </section>
