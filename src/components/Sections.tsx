@@ -221,8 +221,8 @@ export function Hero() {
           ))}
         </h1>
         <p className="hero__lead hero__intro" style={{ "--i": 3 } as CSSProperties}>
-          Chraňte to, na čem vám záleží. Životní pojištění, které <strong>dává smysl</strong> –
-          zajistěte finanční jistotu sobě i své rodině.
+          Chraňte to, na čem vám záleží. Životní pojištění, které <strong>dává smysl</strong>.
+          Zajistěte finanční jistotu sobě i své rodině.
         </p>
         <div className="hero__actions hero__intro" style={{ "--i": 4 } as CSSProperties}>
           <a className="btn btn--line" href="https://spocitejsipojisteni.cz/pojisteni">
