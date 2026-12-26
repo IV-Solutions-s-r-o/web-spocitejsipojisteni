@@ -43,7 +43,6 @@ var ICON={
 };
 var CB=[F.zajistit,F.zavazky].map(function(id){return "html body #"+id+"-checkbox-container#"+id+"-checkbox-container";});
 function cb(sfx){return CB.map(function(c){return c+sfx;}).join(",");}
-var check=svg("").replace(R,"white");
 var css=
 /* ikony u jednovýběrových karet */
 "html body #_builder-form .bubble-option-container .bubble-label.iv-ic{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;column-gap:14px!important;align-items:center!important;font-size:17px!important}"+
@@ -94,8 +93,7 @@ var NONE="Ne, žádné závazky nemám";
 document.addEventListener("change",function(e){
   var t=e.target; if(!t||t.type!=="checkbox"||t.getAttribute("data-q")!=="zp_zavazky") return;
   var all=[].slice.call(document.querySelectorAll('input[type=checkbox][data-q="zp_zavazky"]'));
-  if(t.checked){ all.forEach(function(x){ if(x!==t&&x.checked&&((t.value===NONE)!==(x.value===NONE)===false?false:true)){} });
-    all.forEach(function(x){ if(x!==t&&x.checked&&(t.value===NONE||x.value===NONE)) x.click(); }); }
+  if(t.checked) all.forEach(function(x){ if(x!==t&&x.checked&&(t.value===NONE||x.value===NONE)) x.click(); });
   setTimeout(vyse,0);
 },true);
 function vyse(){
@@ -156,10 +154,40 @@ function build(){
       if(b.dataset&&b.dataset.rm){ e.preventDefault(); S.list.splice(+b.dataset.rm,1); render(box); }
     });
   }
-  S.key=key; S.list=preset(key); render(box);
+  if(S.key!==key||!S.list.length){ S.key=key; S.list=preset(key); }
+  render(box);
 }
 document.addEventListener("click",function(e){ if(e.target&&e.target.closest&&e.target.closest(".ghl-footer-next")) sync(); },true);
 
 function scan(){ icons(); build(); vyse(); }
 scan(); new MutationObserver(function(){ if(scan._t) return; scan._t=requestAnimationFrame(function(){scan._t=0; scan();}); }).observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+/* ===== Tlačítko dál: vždy s textem (i na mobilu, kde GHL ukazuje jen šipku) ===== */
+(function(){
+var st=document.createElement("style");
+st.textContent=".iv-nt{display:inline!important;visibility:visible!important;font-weight:700;font-size:16px;margin-right:8px;white-space:nowrap;color:inherit}.iv-prog-hide{display:none!important}";
+document.head.appendChild(st);
+var PROG=/\d+\s*z\s*\d+/;
+function fix(){
+  [].forEach.call(document.querySelectorAll(".ghl-footer-next"),function(b){
+    if(!b.offsetParent) return;
+    var own=b.querySelector(".iv-nt");
+    var vis=(b.innerText||"").replace(own?own.innerText:"","").replace(PROG,"").replace(/[^A-Za-zÀ-ž]/g,"");
+    if(vis){ if(own) own.remove(); return; }            /* GHL text už je vidět (PC) */
+    var lab=(b.textContent||"").replace(own?own.textContent:"","").replace(PROG,"").trim()||"Pokračovat";
+    if(!/[A-Za-zÀ-ž]/.test(lab)) lab="Pokračovat";
+    if(!own){ own=document.createElement("span"); own.className="iv-nt"; b.insertBefore(own,b.firstChild); }
+    if(own.textContent!==lab) own.textContent=lab;
+    /* když by text překryl „1 z 6“, číslo kroku schováme */
+    var f=b.closest("footer,.ghl-footer")||b.parentElement, r=b.getBoundingClientRect();
+    [].forEach.call(f.querySelectorAll("*"),function(el){
+      if(el===b||b.contains(el)||el.children.length||!PROG.test(el.textContent)) return;
+      var q=el.getBoundingClientRect(); if(q.right>r.left-6&&q.left<r.right) el.classList.add("iv-prog-hide");
+    });
+  });
+}
+var t=0; function sched(){ if(t) return; t=requestAnimationFrame(function(){t=0; fix();}); }
+fix(); new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+window.addEventListener("resize",sched);
 })();
