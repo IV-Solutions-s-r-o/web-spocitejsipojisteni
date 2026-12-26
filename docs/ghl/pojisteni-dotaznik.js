@@ -116,13 +116,13 @@ function preset(w){
 }
 var S={key:"",list:[]};
 function canAdd(){var w=S.key; return w==="Pro celou rodinu"||w==="Pro dítě";}
-function kids(){return S.list.filter(function(p){return /^Dítě/.test(p[0]);}).length;}
+function names(){var kt=S.list.filter(function(p){return p[1]<18;}).length,k=0;return S.list.map(function(p,i){if(p[1]<18){k++;return kt>1?"Dítě "+k:"Dítě";}return i===0?"Hlavní pojištěný":(i+1)+". pojištěný";});}
 function lata(n){return n===1?"rok":(n>=2&&n<=4?"roky":"let");}
 function sync(){
   var v=document.getElementById(F.vek), t=document.getElementById(F.veky), c=document.getElementById(F.pocet);
   if(!S.list.length) return;
   if(v&&String(v.value)!==String(S.list[0][1])) setVal(v,S.list[0][1]);
-  var txt=S.list.map(function(p){return p[0]+": "+p[1]+" "+lata(p[1]);}).join("; ");
+  var nm=names(); var txt=S.list.map(function(p,i){return nm[i]+": "+p[1]+" "+lata(p[1]);}).join("; ");
   if(t&&t.value!==txt) setVal(t,txt);
   if(c&&String(c.value)!==String(S.list.length)) setVal(c,S.list.length);
 }
@@ -133,12 +133,11 @@ function head(box){
   if(sub&&sub.firstChild) sub.firstChild.textContent=many?"Nastavte věk u každé osoby.":"Nastavte věk na posuvníku.";
 }
 function render(box){
-  if(S.list.length===1&&S.list[0][0]==="Dítě 1") S.list[0][0]="Dítě";
-  if(S.list.filter(function(p){return /^Dítě/.test(p[0]);}).length>1){var n=0;S.list.forEach(function(p){if(/^Dítě/.test(p[0])) p[0]="Dítě "+(++n);});}
+  var nm=names();
   var ticks=[0,25,50,75,100].map(function(t){return '<span style="left:'+t+'%">'+t+'</span>';}).join("");
   box.innerHTML=S.list.map(function(p,i){
     var rm=(canAdd()&&i>=(S.key==="Pro celou rodinu"?3:1))?'<button type="button" class="iv-p__rm" data-rm="'+i+'">Odebrat osobu</button>':"";
-    return '<div class="iv-p"><div class="iv-p__h"><span class="iv-p__n">'+p[0]+rm+'</span><span class="iv-p__v"><b>'+p[1]+'</b><small>'+lata(p[1])+'</small></span></div><input type="range" class="iv-p__r" min="0" max="100" step="1" value="'+p[1]+'" data-i="'+i+'" style="--p:'+p[1]+'%" aria-label="Věk – '+p[0]+'"><div class="iv-p__t">'+ticks+'</div></div>';
+    return '<div class="iv-p"><div class="iv-p__h"><span class="iv-p__n"><span class="iv-p__nm">'+nm[i]+'</span>'+rm+'</span><span class="iv-p__v"><b>'+p[1]+'</b><small>'+lata(p[1])+'</small></span></div><input type="range" class="iv-p__r" min="0" max="100" step="1" value="'+p[1]+'" data-i="'+i+'" style="--p:'+p[1]+'%" aria-label="Věk – '+nm[i]+'"><div class="iv-p__t">'+ticks+'</div></div>';
   }).join("")+(canAdd()&&S.list.length<8?'<button type="button" class="iv-add">+ Přidat osobu</button>':"");
   head(box); sync();
 }
@@ -149,9 +148,9 @@ function build(){
   var key=getWho(); var box=w.querySelector(".iv-ps");
   if(box&&S.key===key) return;
   if(!box){ box=document.createElement("div"); box.className="iv-ps"; v.parentElement.appendChild(box);
-    box.addEventListener("input",function(e){var r=e.target; if(!r.classList.contains("iv-p__r")) return; var i=+r.dataset.i; S.list[i][1]=+r.value; r.style.setProperty("--p",r.value+"%"); var c=r.closest(".iv-p"); c.querySelector(".iv-p__v b").textContent=r.value; c.querySelector(".iv-p__v small").textContent=lata(+r.value); sync();});
+    box.addEventListener("input",function(e){var r=e.target; if(!r.classList.contains("iv-p__r")) return; var i=+r.dataset.i; S.list[i][1]=+r.value; r.style.setProperty("--p",r.value+"%"); var c=r.closest(".iv-p"); c.querySelector(".iv-p__v b").textContent=r.value; c.querySelector(".iv-p__v small").textContent=lata(+r.value); var nm=names(); [].forEach.call(box.querySelectorAll(".iv-p__nm"),function(el,j){el.textContent=nm[j];}); sync();});
     box.addEventListener("click",function(e){var b=e.target;
-      if(b.classList.contains("iv-add")){ e.preventDefault(); S.list.push(["Dítě "+(kids()+1),6]); render(box); }
+      if(b.classList.contains("iv-add")){ e.preventDefault(); S.list.push(["",6]); render(box); }
       if(b.dataset&&b.dataset.rm){ e.preventDefault(); S.list.splice(+b.dataset.rm,1); render(box); }
     });
   }
