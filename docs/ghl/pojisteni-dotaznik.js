@@ -47,6 +47,7 @@ var css=
 /* ikony u jednovýběrových karet */
 "html body #_builder-form .bubble-option-container .bubble-label.iv-ic{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;column-gap:14px!important;align-items:center!important;font-size:17px!important}"+
 "html body #_builder-form .bubble-option-container .bubble-label.iv-ic::before{content:''!important;display:block!important;width:24px!important;height:24px!important;background:var(--ivi) center/contain no-repeat!important;margin:0!important;grid-column:1;position:static!important}"+
+"html body #_builder-form .bubble-option-container .bubble-label.iv-ic{position:relative!important;padding-right:44px!important}html body #_builder-form .bubble-option-container .bubble-label.iv-ic::after{position:absolute!important;right:18px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important}"+
 "html body #_builder-form .bubble-option-container .bubble-label.iv-ic input{position:absolute!important;opacity:0!important;pointer-events:none!important}"+
 "@media (max-width:480px){html body #_builder-form .bubble-option-container .bubble-label.iv-ic{font-size:16px!important;column-gap:12px!important}}"+
 /* vícevýběrové karty */
