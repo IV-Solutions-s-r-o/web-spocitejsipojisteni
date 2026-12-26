@@ -105,9 +105,9 @@ function vyse(){
   if(w) w.classList.toggle("iv-zp-hide",!show);
   if(w&&!w.querySelector(".iv-vy")){
     v.classList.add("iv-zp-hide");
-    var MAXV=10000000, STEPV=100000;
+    var MAXV=20000000, STEPV=100000;
     var cur=parseInt(String(v.value).replace(/\D/g,""),10)||0;
-    var ticks=[0,2500000,5000000,7500000,10000000].map(function(t){return '<span style="left:'+(t/MAXV*100)+'%">'+(t?fmt(t/1000000)+" mil.":"0")+'</span>';}).join("");
+    var ticks=[0,5000000,10000000,15000000,20000000].map(function(t){return '<span style="left:'+(t/MAXV*100)+'%">'+(t?fmt(t/1000000)+" mil.":"0")+'</span>';}).join("");
     var box=document.createElement("div"); box.className="iv-vy";
     box.innerHTML='<div class="iv-p__h"><span class="iv-p__n">Přibližná výše závazků</span><span class="iv-vy__in"><input type="text" inputmode="numeric" class="iv-vy__t" value="'+(cur?fmt(cur):"")+'" placeholder="0" aria-label="Výše závazků v Kč"><small>Kč</small></span></div><input type="range" class="iv-p__r" min="0" max="'+MAXV+'" step="'+STEPV+'" value="'+Math.min(cur,MAXV)+'" style="--p:'+(Math.min(cur,MAXV)/MAXV*100)+'%" aria-label="Výše závazků"><div class="iv-p__t">'+ticks+'</div><p class="iv-vy__h">Posuňte nebo vepište přesnou částku (nepovinné).</p>';
     v.parentElement.appendChild(box);
